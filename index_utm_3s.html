@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minigame MIMS – Lấy Mã Số Tham Dự (3 chữ số)</title>
+  <meta name="description" content="Nhận mã số dự thưởng (3 chữ số) để tham gia minigame Dengue của MIMS. Trang sẽ tự động chuyển đến nội dung MIMS để bạn tìm đáp án." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Minigame MIMS – Lấy Mã Số Tham Dự (3 chữ số)" />
+  <meta property="og:description" content="Nhận mã số dự thưởng (3 chữ số) để tham gia minigame Dengue của MIMS." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0a6cf1/ffffff.png&text=MIMS+Minigame" />
+  <meta property="og:url" content="https://your-username.github.io/your-repo/" />
+
+  <style>
+    :root{
+      --bg:#0b1220; --card:#121a2b; --text:#e6eefc; --muted:#a9b6d7;
+      --brand:#2e8cff; --accent:#00c2a8; --danger:#ff6b6b; --ok:#78e08f;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;
+      background: radial-gradient(1200px 800px at 20% -10%, #14203a 0%, #0b1220 50%, #0b1220 100%);
+      color:var(--text); display:flex; align-items:center; justify-content:center; padding:16px;
+    }
+    .wrap{width:100%; max-width:720px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)) , var(--card);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius); box-shadow:var(--shadow); padding:22px;
+    }
+    h1{font-size:1.3rem; margin:.2rem 0 .8rem}
+    .tag{display:inline-block; padding:4px 10px; border-radius:999px; background:rgba(46,140,255,.15); color:#b9d6ff; font-size:.85rem; margin-bottom:8px}
+    .lead{color:var(--muted); line-height:1.6; margin:.4rem 0 1rem}
+    .codebox{
+      display:flex; align-items:stretch; gap:10px; margin:14px 0 8px;
+    }
+    .code{
+      flex:1; text-align:center; font-size:2.6rem; letter-spacing:.18em; font-weight:800;
+      padding:18px 12px; background:#090f1d; border:1px dashed rgba(255,255,255,.12);
+      border-radius:14px; user-select:all;
+    }
+    .btn{
+      appearance:none; border:none; cursor:pointer;
+      background:var(--brand); color:white; padding:14px 16px; border-radius:14px; font-weight:700;
+      transition:transform .05s ease, filter .2s ease; white-space:nowrap;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{background:#1e2942}
+    .btn.ghost{background:transparent; border:1px solid rgba(255,255,255,.16); color:#cfe2ff}
+    .row{display:flex; gap:10px; flex-wrap:wrap}
+    .hint{font-size:.95rem; color:var(--muted)}
+    .countdown{margin:12px 0; font-size:.95rem}
+    .countdown b{color:#cde3ff}
+    .footer{margin-top:16px; font-size:.9rem; color:#9fb0d7}
+    .note{background:#0f1628; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.08); margin-top:12px}
+    .ok{color:var(--ok)}
+    .danger{color:var(--danger)}
+    .divider{height:1px; background:rgba(255,255,255,.08); margin:16px 0}
+    @media (max-width:520px){
+      .code{font-size:2.2rem}
+      .btn{flex:1}
+      .codebox{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <span class="tag">MINIGAME MIMS • LẤY MÃ SỐ DỰ THƯỞNG</span>
+      <h1>Nhận mã số (3 chữ số) để tham gia minigame Dengue</h1>
+      <p class="lead">
+        Hãy chụp màn hình khung mã dưới đây và <b>bình luận kèm mã</b> vào bài minigame.
+        Trang sẽ <b>tự động chuyển</b> sang nội dung MIMS để bạn <b>tìm đáp án</b>.
+      </p>
+
+      <div class="codebox">
+        <div id="code" class="code" aria-live="polite">— — —</div>
+        <button id="copyBtn" class="btn" type="button" title="Sao chép mã">Sao chép</button>
+      </div>
+
+      <div class="row">
+        <button id="regenBtn" class="btn secondary" type="button" title="Tạo mã khác">Tạo lại mã</button>
+        <a id="manualLink" class="btn ghost" href="#" target="_blank" rel="noopener">Mở bài MIMS (nếu không tự chuyển)</a>
+      </div>
+
+      <div class="countdown" id="countdownWrap">
+        Sẽ chuyển sang MIMS sau <b id="sec">3</b> giây…
+      </div>
+
+      <div class="note">
+        <div><b>Cách dùng mã:</b> Gõ bình luận theo cú pháp <code>[Đáp án] – [MÃ SỐ] – kèm ảnh chụp mã</code>. Ví dụ: <b>“Đáp án B – 123”</b>.</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="footer">
+        Mẹo: Nếu bạn đang test, thêm <code>?noredirect=1</code> để tắt tự chuyển, hoặc <code>?delay=10</code> để đổi thời gian.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const DEFAULT_URL = "https://www.mims.com/vietnam/disease/dengue/disease-summary?utm_source=facebook&utm_medium=organic&utm_campaign=vn_diseasepage_dengue_5nov25";
+      const DEFAULT_DELAY = 3; // seconds
+
+      const params = new URLSearchParams(location.search);
+
+      // helpers
+      const qsUrl   = params.get("url");
+      const qsDelay = parseInt(params.get("delay") || "", 10);
+      const noRedirect = params.has("noredirect");
+      const targetURL = (qsUrl && isValidHttpUrl(qsUrl)) ? qsUrl : DEFAULT_URL;
+      const delaySec  = Number.isFinite(qsDelay) && qsDelay >= 0 ? qsDelay : DEFAULT_DELAY;
+
+      const codeEl = document.getElementById("code");
+      const copyBtn = document.getElementById("copyBtn");
+      const regenBtn = document.getElementById("regenBtn");
+      const secEl = document.getElementById("sec");
+      const manualLink = document.getElementById("manualLink");
+      const countdownWrap = document.getElementById("countdownWrap");
+
+      manualLink.href = targetURL;
+
+      // Keep one code per device, allow manual regen.
+      const LS_KEY = "mims_minigame_code";
+      function pad3(n){ return String(n).padStart(3,"0"); }
+      function randCode(){ return pad3(Math.floor(Math.random()*1000)); }
+
+      function loadOrCreateCode(){
+        let c = localStorage.getItem(LS_KEY);
+        if(!c || !/^\d{{3}}$/.test(c)){
+          c = randCode();
+          localStorage.setItem(LS_KEY, c);
+        }
+        return c;
+      }
+      function setCode(c){ codeEl.textContent = c.split("").join(" "); }
+
+      let code = loadOrCreateCode();
+      setCode(code);
+
+      // Copy
+      copyBtn.addEventListener("click", async () => {
+        try{
+          await navigator.clipboard.writeText(code);
+          flash(copyBtn, "Đã sao chép ✔");
+        }catch(e){
+          fallbackCopy(code);
+        }
+      });
+      function fallbackCopy(text){
+        const ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta);
+        ta.select(); document.execCommand("copy"); document.body.removeChild(ta);
+        flash(copyBtn, "Đã sao chép ✔");
+      }
+      function flash(btn, msg){
+        const old = btn.textContent;
+        btn.textContent = msg;
+        setTimeout(()=> btn.textContent = old, 1200);
+      }
+
+      // Regenerate
+      regenBtn.addEventListener("click", () => {
+        code = randCode();
+        localStorage.setItem(LS_KEY, code);
+        setCode(code);
+        flash(regenBtn, "Đã tạo mã mới");
+      });
+
+      // Countdown + Redirect
+      if(noRedirect){
+        countdownWrap.innerHTML = 'Chế độ <b class="danger">không tự chuyển</b> đang bật (tham số <code>?noredirect=1</code>). Bạn có thể nhấn “Mở bài MIMS”.';
+      }else{
+        let s = delaySec;
+        // Ensure the number is visible and updates
+        const wrap = document.getElementById('countdownWrap');
+        wrap.innerHTML = 'Sẽ chuyển sang MIMS sau <b id="sec">'+s+'</b> giây…';
+        const secLive = document.getElementById('sec');
+        const timer = setInterval(()=>{
+          s -= 1; secLive.textContent = s;
+          if(s <= 0){
+            clearInterval(timer);
+            location.href = targetURL;
+          }
+        }, 1000);
+      }
+
+      function isValidHttpUrl(str){
+        try{
+          const u = new URL(str);
+          return u.protocol === "http:" || u.protocol === "https:";
+        }catch(_){ return false; }
+      }
+    })();
+  </script>
+</body>
+</html>
